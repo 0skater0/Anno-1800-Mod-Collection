@@ -1,6 +1,6 @@
 ### EN - Englisch
-Adds a two new ships to the steam shipyard.
-- **Medium Oil Tanker:** New Oil Tanker which can more oil than the standard oil tanker but is faster.
+Adds two new ships to the steam shipyard.
+- **Medium Oil Tanker:** New Oil Tanker which can hold more oil than the standard oil tanker but is faster.
 - **Large Oil Tanker:** New Oil Tanker which can hold large amounts of oil.
 
 ### DE - Deutsch 

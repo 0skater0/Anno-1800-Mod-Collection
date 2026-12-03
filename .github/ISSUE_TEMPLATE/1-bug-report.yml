@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! Please check the [open issues](https://github.com/0skater0/Anno-1800-Mod-Collection/issues) first, maybe it's already known.
+        Thanks for reporting! Please check the [open issues](https://github.com/0skater0/Anno-1800-Mod-Collection/issues) first. Maybe it's already known.
   - type: input
     id: mod
     attributes:
@@ -18,7 +18,7 @@ body:
     id: mod-version
     attributes:
       label: Mod version
-      description: You find it on mod.io or in the mod's `modinfo.json`.
+      description: You can find it on mod.io or in the mod's `modinfo.json`.
     validations:
       required: true
   - type: input
