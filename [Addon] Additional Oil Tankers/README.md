@@ -1,5 +1,3 @@
-![Banner](banner.jpg)
-
 ### EN - Englisch
 Adds a two new ships to the steam shipyard.
 - **Medium Oil Tanker:** New Oil Tanker which can more oil than the standard oil tanker but is faster.
@@ -11,4 +9,4 @@ Fügt der Dampfwerft zwei neue Schiffe hinzu.
 - **Großer Öltanker:** Neuer Öltanker, der große Mengen Öl aufnehmen kann.
 
 ### Source
-Full source is available [here](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BAddon%5D%20Additional%20Steam%20Ships)
+Full source is available [here](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BAddon%5D%20Additional%20Oil%20Tankers)

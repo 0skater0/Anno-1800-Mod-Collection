@@ -1,0 +1,24 @@
+name: Mod idea
+description: Suggest a new mod or a change to an existing one.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should the mod do or change?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem in the game does it solve?
+    validations:
+      required: false
+  - type: input
+    id: related-mod
+    attributes:
+      label: Related mod
+      description: If your idea changes one of my existing mods, which one?
+    validations:
+      required: false

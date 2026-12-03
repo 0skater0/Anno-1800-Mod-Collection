@@ -1,0 +1,54 @@
+name: Bug report
+description: A mod doesn't work as described, conflicts with another mod or causes problems in your save.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [open issues](https://github.com/0skater0/Anno-1800-Mod-Collection/issues) first, maybe it's already known.
+  - type: input
+    id: mod
+    attributes:
+      label: Mod
+      description: Which mod is affected?
+      placeholder: "[Cheat] Remove NPCs"
+    validations:
+      required: true
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: You find it on mod.io or in the mod's `modinfo.json`.
+    validations:
+      required: true
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version
+      description: Shown in the main menu of Anno 1800.
+    validations:
+      required: false
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load a save with ...
+        2. Build ...
+        3. See ...
+    validations:
+      required: false
+  - type: textarea
+    id: other-mods
+    attributes:
+      label: Other active mods
+      description: Other mods can cause conflicts. A list of the mods you use helps.
+    validations:
+      required: false

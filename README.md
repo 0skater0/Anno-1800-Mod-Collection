@@ -9,14 +9,15 @@ For a list of my GUID range and all the GUIDs I've used, click [here](https://gi
 - Install manually with downloads from [Mod.io](https://mod.io/g/anno-1800/u/0skater0) or [GitHub releases](https://github.com/0skater0/Anno-1800-Mod-Collection/releases) or [Nexus Mods](https://www.nexusmods.com/anno1800/users/150057403?tab=user+files).
 
 ## Mods
-- [[Addon] Additional Steam Ships](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BAddon%5D%20Additional%20Steam%20Ships#en---englisch)
+- [[Addon] Additional Oil Tankers](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BAddon%5D%20Additional%20Oil%20Tankers#en---englisch)
 - [[Cheat] Remove NPCs](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BCheat%5D%20Remove%20NPCs#en---englisch)
 - [[Building] Huge Oil Depot (Water)](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BBuilding%5D%20Huge%20Oil%20Depot%20(Water)#en---englisch)
 
 ## Feedback and Support
 
 If you encounter any issues or have suggestions for improvements, please create a new issue [here](https://github.com/0skater0/Anno-1800-Mod-Collection/issues). <br>
-Anno Mod Discord: https://discord.gg/SeMwqsu9wK
+Anno Mod Discord: https://discord.gg/SeMwqsu9wK <br>
+Before you open an issue or a pull request, please read [CONTRIBUTING.md](CONTRIBUTING.md). AI help is fine if you say so and check the result.
 
 ## License
 

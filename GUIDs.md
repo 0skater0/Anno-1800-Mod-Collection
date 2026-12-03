@@ -3,7 +3,7 @@
 | :------- | ---------: | ---------: |
 | 0skater0 | 2000510000 | 2000519999 |
 
-## [Addon] Additional Steam Ships
+## [Addon] Additional Oil Tankers
 | Element               | Description             |    GUID    |
 | :-------------------- | :---------------------- | :--------: |
 | **Medium Oil Tanker** | -                       | 2000510000 |
