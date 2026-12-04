@@ -12,3 +12,6 @@
 .DS_Store
 node_modules/
 vendor/
+
+# Blender backup files
+*.blend1
