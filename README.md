@@ -17,7 +17,7 @@ For a list of my GUID range and all the GUIDs I've used, click [here](https://gi
 
 If you encounter any issues or have suggestions for improvements, please create a new issue [here](https://github.com/0skater0/Anno-1800-Mod-Collection/issues). <br>
 Anno Mod Discord: https://discord.gg/SeMwqsu9wK <br>
-Before you open an issue or a pull request, please read [CONTRIBUTING.md](CONTRIBUTING.md). AI help is fine if you say so and check the result.
+Before you open an issue or a pull request, please read [CONTRIBUTING.md](CONTRIBUTING.md). AI tools are welcome, see [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions).
 
 ## License
 
