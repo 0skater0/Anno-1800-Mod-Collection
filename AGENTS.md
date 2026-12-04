@@ -28,4 +28,4 @@ There is no build, linter or automated test. Changes are tested in game: put the
 
 ## Before opening a PR
 
-One mod per PR, tested in game, and the PR says which game version you tested with and what you tried. Branch from `main`, keep the PR small, fill in the template. The description names the AI tool and what it did, see [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions). Write the description and review replies yourself.
+One mod per PR, tested in game, and the PR says which game version you tested with and what you tried. Branch from `master`, keep the PR small, fill in the template. The description names the AI tool and what it did, see [AI-assisted contributions](CONTRIBUTING.md#ai-assisted-contributions). Write the description and review replies yourself.

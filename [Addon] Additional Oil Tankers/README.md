@@ -9,4 +9,4 @@ Fügt der Dampfwerft zwei neue Schiffe hinzu.
 - **Großer Öltanker:** Neuer Öltanker, der große Mengen Öl aufnehmen kann.
 
 ### Source
-Full source is available [here](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BAddon%5D%20Additional%20Oil%20Tankers)
+Full source is available [here](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/master/%5BAddon%5D%20Additional%20Oil%20Tankers)

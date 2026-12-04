@@ -7,4 +7,4 @@ Adds a new larger Oil Depot. It is recommended to use with the [Huge Oil Depot f
 Fügt ein neues, größeres Öldepot hinzu. Es wird die Verwendung mit dem [Huge Oil Depot von Ac3s](https://mod.io/g/anno-1800/m/huge-oil-depot) empfohlen, das das Gegenstück an Land darstellt.
 
 ### Source
-Full source is available [here](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/[Building]%20Huge%20Oil%20Depot%20(Water))
+Full source is available [here](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/master/[Building]%20Huge%20Oil%20Depot%20(Water))

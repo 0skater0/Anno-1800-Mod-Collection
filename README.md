@@ -1,7 +1,7 @@
 # 0skater0's Anno 1800 Mod Collection
 
 Check out the collection of Anno 1800 mods I've created! <br>
-For a list of my GUID range and all the GUIDs I've used, click [here](https://github.com/0skater0/Anno-1800-Mod-Collection/blob/main/GUIDs.md#guid-range---community-guid-range---github).
+For a list of my GUID range and all the GUIDs I've used, click [here](https://github.com/0skater0/Anno-1800-Mod-Collection/blob/master/GUIDs.md#guid-range---community-guid-range---github).
 
 ## How to use my Mods
 
@@ -9,9 +9,9 @@ For a list of my GUID range and all the GUIDs I've used, click [here](https://gi
 - Install manually with downloads from [Mod.io](https://mod.io/g/anno-1800/u/0skater0) or [GitHub releases](https://github.com/0skater0/Anno-1800-Mod-Collection/releases) or [Nexus Mods](https://www.nexusmods.com/anno1800/users/150057403?tab=user+files).
 
 ## Mods
-- [[Addon] Additional Oil Tankers](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BAddon%5D%20Additional%20Oil%20Tankers#en---englisch)
-- [[Cheat] Remove NPCs](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BCheat%5D%20Remove%20NPCs#en---englisch)
-- [[Building] Huge Oil Depot (Water)](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/main/%5BBuilding%5D%20Huge%20Oil%20Depot%20(Water)#en---englisch)
+- [[Addon] Additional Oil Tankers](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/master/%5BAddon%5D%20Additional%20Oil%20Tankers#en---englisch)
+- [[Cheat] Remove NPCs](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/master/%5BCheat%5D%20Remove%20NPCs#en---englisch)
+- [[Building] Huge Oil Depot (Water)](https://github.com/0skater0/Anno-1800-Mod-Collection/tree/master/%5BBuilding%5D%20Huge%20Oil%20Depot%20(Water)#en---englisch)
 
 ## Feedback and Support
 
