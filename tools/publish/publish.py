@@ -31,6 +31,7 @@ from typing import TypedDict
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MODINFO = "modinfo.json"
 PUBLISH_FILE = "publish.json"
+# Account-wide requests. Game requests go to the game's own host, newer games reject this one.
 MODIO_API = "https://api.mod.io/v1"
 NEXUS_GRAPHQL = "https://api.nexusmods.com/v2/graphql"
 # Both APIs sit behind bot protection that rejects requests without a client name.
@@ -233,9 +234,13 @@ def modio_token() -> str:
     return token
 
 
+def modio_game_api(game_id: int) -> str:
+    return f"https://g-{game_id}.modapi.io/v1"
+
+
 def modio_request(method: str, path: str, token: str, body: bytes | None = None,
-                  content_type: str | None = None) -> dict:
-    request = urllib.request.Request(f"{MODIO_API}{path}", data=body, method=method)
+                  content_type: str | None = None, api: str = MODIO_API) -> dict:
+    request = urllib.request.Request(f"{api}{path}", data=body, method=method)
     # Unredirected: urllib would otherwise send the token on to wherever a redirect points.
     request.add_unredirected_header("Authorization", f"Bearer {token}")
     request.add_header("Accept", "application/json")
@@ -265,8 +270,11 @@ def modio_upload(mod: mod_info, zip_path: Path, notes: str, dry_run: bool) -> st
         return "mod.io: no target in publish.json, skipped"
     token = modio_token()
     # int() keeps anything but a number out of the request path.
-    files_path = f"/games/{int(target['game_id'])}/mods/{int(target['mod_id'])}/files"
-    existing = modio_request("GET", f"{files_path}?version={urllib.parse.quote(mod['version'])}", token)
+    game_id = int(target["game_id"])
+    api = modio_game_api(game_id)
+    files_path = f"/games/{game_id}/mods/{int(target['mod_id'])}/files"
+    existing = modio_request("GET", f"{files_path}?version={urllib.parse.quote(mod['version'])}", token,
+                             api=api)
     if existing["result_count"] > 0:
         return f"mod.io: version {mod['version']} already there, skipped"
     if dry_run:
@@ -279,7 +287,8 @@ def modio_upload(mod: mod_info, zip_path: Path, notes: str, dry_run: bool) -> st
                  "Content-Type: application/zip\r\n\r\n".encode("utf-8"))
     parts.append(zip_path.read_bytes())
     parts.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
-    result = modio_request("POST", files_path, token, b"".join(parts), f"multipart/form-data; boundary={boundary}")
+    result = modio_request("POST", files_path, token, b"".join(parts), f"multipart/form-data; boundary={boundary}",
+                           api=api)
     return f"mod.io: uploaded file {result['id']} version {result.get('version')}"
 
 
