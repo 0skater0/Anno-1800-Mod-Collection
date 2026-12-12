@@ -22,7 +22,7 @@ There is no build, linter or automated test. Changes are tested in game: put the
 ## Do not
 
 - Use GUIDs outside `2000510000` to `2000519999`, and never take one from another author's range. If a change needs new GUIDs, ask in an issue first. Record every GUID you use in `GUIDs.md`.
-- Change the major number of `Version` in `modinfo.json`. Fixes raise the patch number and features the minor number. Suggest the bump in the PR, the maintainer applies it.
+- Change the major number of `Version` in `modinfo.json`. Fixes raise the patch number and features the minor number. Suggest the bump in the PR, the maintainer applies it. A version change also adds its `## <version>` section to the mod's `CHANGELOG.md`.
 - Edit binary assets (`.rdm`, `.dds`, `.glb`, `.blend`, `.cf7`, `.fc`) by hand or regenerate them. A model change needs `.blend`, `.glb` and `.rdm` to change together, a texture change `.png` and `.dds`. Leave these to a human with the tools unless asked.
 - Commit Blender `.blend1` backup files, or touch more than one mod in a PR.
 

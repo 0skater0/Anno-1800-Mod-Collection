@@ -3,6 +3,9 @@
 \[Building\] Huge Oil Depot (Water)/images
 \[Addon\] Additional Oil Tankers/images
 
+# Python bytecode
+__pycache__/
+
 # Local IDE folders
 .idea/
 .vscode/

@@ -65,7 +65,7 @@ The mods are XML ModOps plus a `modinfo.json`. Match the existing files:
 
 ## Versioning
 
-Each mod has its own `Version` in `modinfo.json`, in the form `MAJOR.Minor.patch`. Raise the patch number for a fix and the minor number for a new feature. Leave the major number to me, it marks changes that need a new game. I publish the releases on mod.io, GitHub and Nexus Mods. If you change what a mod does, say in the pull request which version bump you suggest, I'll adjust it if needed.
+Each mod has its own `Version` in `modinfo.json`, in the form `MAJOR.Minor.patch`. Raise the patch number for a fix and the minor number for a new feature. Leave the major number to me, it marks changes that need a new game. Every version bump adds a `## <version>` section with the changes to the mod's `CHANGELOG.md`. When I raise the version on `master`, a workflow publishes the mod on GitHub, mod.io and Nexus Mods ([tools/publish](tools/publish/README.md)). If you change what a mod does, say in the pull request which version bump you suggest, I'll adjust it if needed.
 
 ## Commit conventions
 
