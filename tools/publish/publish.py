@@ -94,7 +94,10 @@ def read_json_text(text: str) -> dict:
 
 
 def mod_folders() -> list[Path]:
-    return sorted(path.parent for path in REPO_ROOT.glob(f"*/{MODINFO}"))
+    """Mod folders that git tracks, so local and ignored folders never get published."""
+    tracked = git("ls-files", "-z", "--", f"*/{MODINFO}").split("\0")
+    return sorted(REPO_ROOT / Path(name).parent for name in tracked
+                  if name and len(Path(name).parts) == 2)
 
 
 def find_folder(name: str) -> Path:
