@@ -927,8 +927,9 @@ def modio_update_page(page: page_content, game_id: int, mod_id: int, token: str,
     mod_path = f"/games/{game_id}/mods/{mod_id}"
     lines = []
     try:
-        body = urllib.parse.urlencode(modio_page_fields(page)).encode("utf-8")
-        modio_request("POST", mod_path, token, body, "application/x-www-form-urlencoded", api=api)
+        # mod.io answers 415 to Edit Mod unless the body is multipart, even without a file.
+        body, content_type = multipart(modio_page_fields(page), [])
+        modio_request("POST", mod_path, token, body, content_type, api=api)
         lines.append("mod.io: page name, summary and description updated")
     except (publish_error, OSError, ValueError, KeyError) as error:
         warn(f"mod.io page text not updated: {error}")
