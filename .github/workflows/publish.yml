@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry_run builds and shows what would be uploaded; publish uploads (master only); modio_list prints the mod.io IDs for publish.json'
+        description: 'dry_run builds and shows what would be uploaded and sent to the mod pages; publish uploads (master only); modio_list prints the mod.io IDs for publish.json'
         type: choice
         options: [dry_run, publish, modio_list]
         default: dry_run
@@ -105,7 +105,9 @@ jobs:
           path: ${{ steps.build.outputs.zip }}
 
       # mod.io and Nexus run independently: one failing target does not skip the other, the job
-      # still fails.
+      # still fails. The mod.io step first updates the page, or creates it when publish.json has no
+      # mod_id yet, then uploads the ZIP. A dry run needs the token too, it checks whether mod.io
+      # already has the version.
       - name: mod.io
         id: modio
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -128,7 +130,8 @@ jobs:
           UPLOAD: ${{ steps.nexus.outputs.upload }}
           NEXUS_MOD_ID: ${{ steps.nexus.outputs.mod_id }}
           NEXUS_FILE_ID: ${{ steps.nexus.outputs.file_id }}
-        run: echo "Nexus Mods upload needed $UPLOAD (mod $NEXUS_MOD_ID, file $NEXUS_FILE_ID)"
+          NEXUS_MOD_UID: ${{ steps.nexus.outputs.mod_uid }}
+        run: echo "Nexus Mods upload needed $UPLOAD (mod $NEXUS_MOD_ID, uid $NEXUS_MOD_UID, file $NEXUS_FILE_ID)"
       - name: Nexus Mods
         id: nexus_upload
         if: ${{ !cancelled() && steps.nexus.outcome == 'success' && env.DRY_RUN != 'true' && steps.nexus.outputs.upload == 'true' }}
@@ -136,7 +139,8 @@ jobs:
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
           file_id: ${{ steps.nexus.outputs.file_id }}
-          mod_id: ${{ steps.nexus.outputs.mod_id }}
+          # The action's mod_id is the site-wide ID (uid), not the number in the page URL.
+          mod_id: ${{ steps.nexus.outputs.mod_uid }}
           filename: ${{ steps.build.outputs.zip }}
           version: ${{ matrix.mod.version }}
           display_name: ${{ matrix.mod.title }}
@@ -144,6 +148,20 @@ jobs:
           changelog: ${{ steps.build.outputs.nexus_description }}
           archive_existing_version: true
           update_mod_version: true
+      # Summary and description of the Nexus page from modinfo.json and README.md. The endpoint is
+      # experimental: the script reports a failure as a warning only, the step may fail without
+      # failing the job, and the release does not wait for it. A dry run sends nothing and gets no key.
+      - name: Nexus Mods page
+        if: ${{ !cancelled() && steps.nexus.outcome == 'success' && steps.nexus_upload.outcome != 'failure' }}
+        continue-on-error: true
+        env:
+          NEXUSMODS_API_KEY: ${{ env.DRY_RUN != 'true' && secrets.NEXUSMODS_API_KEY || '' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python tools/publish/publish.py nexus-page --folder "$FOLDER" --dry-run
+          else
+            python tools/publish/publish.py nexus-page --folder "$FOLDER"
+          fi
 
       # The release tag marks a version as published on every target, so it comes last and only
       # after mod.io and Nexus succeeded or had nothing to do. A failed upload leaves the tag
